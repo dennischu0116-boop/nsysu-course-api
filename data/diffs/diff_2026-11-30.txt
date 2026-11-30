@@ -1,0 +1,10 @@
+選課人數變動 9 個班次
+  EE5142 劉漢胤: enrolled 19→18, remaining 31→32
+  AI50009 AI聯盟教師,翁愷貽: registered 1→2, enrolled 7→6, remaining 43→44
+  GEAE2444 AI聯盟教師,楊政融: registered 28→29, enrolled 44→43, remaining 1→2
+  EE5122 黃義佑: enrolled 2→1, remaining 48→49
+  CAPS909 郭育仁: enrolled 11→10, remaining 39→40
+  EE5111 馬誠佑: enrolled 52→51, remaining 8→9
+  EE5100 謝耀慶: enrolled 129→128, remaining 21→22
+  EE5133 劉漢胤: enrolled 37→36, remaining 13→14
+  IGPE540 張宇慧: registered 0→1, enrolled 5→4, remaining 15→16
