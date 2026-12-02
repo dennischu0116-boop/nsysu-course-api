@@ -1,0 +1,16 @@
+新增 20 個班次
+消失 20 個班次
+選課人數變動 13 個班次
+  GEPE211B 許秀桃: enrolled 77→76, remaining -27→-26
+  MUSI433 黃子珊: enrolled 21→20, remaining 29→30
+  GEAI1675 宋呈澔,林靜慧: enrolled 29→28, remaining 1→2
+  GEEN116 曾彩楣: enrolled 39→38, remaining -4→-3
+  MUSI156 陳品樺: enrolled 6→5, remaining 44→45
+  IOE719 林靜慧: enrolled 3→2, remaining 27→28
+  GEAI1017 許智超: enrolled 60→59, remaining -10→-9
+  IOE804 鄭雯: enrolled 12→11, remaining 38→39
+  IOE801 邱文彬: registered 1→2, enrolled 9→8, remaining 11→12
+  STP173 林靜慧: registered 0→1, enrolled 36→35, remaining 14→15
+  GEAE2514B 吳長益,高資棟: enrolled 98→97, remaining -3→-2
+  MUSI218 郭瓊嬌: enrolled 44→43, remaining 6→7
+  STP105 鄭雯: registered 1→2, enrolled 38→37, remaining 12→13
