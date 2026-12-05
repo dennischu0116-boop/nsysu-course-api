@@ -1,0 +1,7 @@
+新增 9 個班次
+消失 9 個班次
+選課人數變動 4 個班次
+  MUSI505 郭瓊嬌: enrolled 18→17, remaining 32→33
+  MUSI515 林雅叙,顏竹君: enrolled 3→2, remaining 47→48
+  MUSI687 李思嫺: enrolled 19→18, remaining 31→32
+  MUSI693 郭瓊嬌: enrolled 9→8, remaining 41→42
