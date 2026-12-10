@@ -1,0 +1,28 @@
+新增 29 個班次
+消失 29 個班次
+選課人數變動 25 個班次
+  IB616 陳偉慶: enrolled 45→44, remaining 5→6
+  FM201 唐俊華: enrolled 60→59, remaining 0→1
+  GEPE102Q 林國欽: enrolled 54→53, remaining 1→2
+  IB521 馬威爾: enrolled 32→31, remaining 3→4
+  GESP408 傅安德: enrolled 52→51, remaining -2→-1
+  IB502 陳偉慶: enrolled 39→38, remaining 11→12
+  GEPE231 羅凱暘: enrolled 40→39, remaining 0→1
+  GEAI1646 高世明: enrolled 9→8, remaining 16→17
+  GEAE2413 吳偉寧,蔡錦昌,高世明: registered 5→6, enrolled 87→86, remaining 28→29
+  DFLL238 盧家達: registered 4→5, enrolled 26→25, remaining -6→-5
+  AME545 張正霖: enrolled 28→27, remaining 22→23
+  AI10005 AI聯盟教師,林裕䕒: enrolled 1→0, remaining 9→10
+  IB538 劉易: enrolled 39→38, remaining 11→12
+  IB539 劉易: enrolled 39→38, remaining 11→12
+  FM203 陳俐聿: enrolled 77→76, remaining -12→-11
+  FM103 翁培師: registered 0→1, enrolled 58→56, remaining 2→4
+  GEAE2328 吳亦昕: enrolled 90→89, remaining -10→-9
+  IB535 安大衛: enrolled 22→21, remaining 13→14
+  FM101 吳藺芝: enrolled 65→64, remaining 0→1
+  DFLL220A 黃舒屏: enrolled 50→49, remaining 0→1
+  GEAI1449 王致遠: enrolled 91→90, remaining -1→0
+  FM105 張世賢: enrolled 35→34, remaining 15→16
+  FM104 卓建宏: registered 0→1, enrolled 65→63, remaining 0→2
+  GEAE2332 王啟仲: enrolled 84→83, remaining -14→-13
+  FM202 蔡佳芬: enrolled 73→72, remaining -8→-7
