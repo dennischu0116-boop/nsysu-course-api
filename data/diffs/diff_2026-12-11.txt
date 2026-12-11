@@ -1,0 +1,8 @@
+新增 49 個班次
+消失 49 個班次
+選課人數變動 5 個班次
+  CSE1002 程正傑: enrolled 35→34, remaining 15→16
+  CSE4001 克拉迪: enrolled 27→26, remaining 23→24
+  CSE3002 克拉迪: enrolled 42→41, remaining 8→9
+  CSE3003 張雲南: enrolled 42→41, remaining 8→9
+  CSE3001 蔡崇煒: enrolled 45→44, remaining 5→6
