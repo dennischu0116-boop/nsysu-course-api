@@ -1,0 +1,14 @@
+選課人數變動 13 個班次
+  GEAIE610 王品惠: registered 3→4, enrolled 50→49, remaining 0→1
+  ASPT569 陳信助: registered 9→10, enrolled 46→45, remaining -1→0
+  MEME305B 李伯軒: enrolled 40→39, remaining 20→21
+  MEME303B 嚴成文: enrolled 41→40, remaining 34→35
+  ASPT530A 郭紹偉: enrolled 32→31, remaining 0→1
+  ASPT510 潘正堂: enrolled 28→27, remaining 4→5
+  MEME204B 程啓正: enrolled 63→62, remaining -13→-12
+  ASPT580 汪正祺,王郁仁: registered 5→6, enrolled 34→33, remaining -2→-1
+  MEME301B 胡龍豪: enrolled 52→51, remaining -2→-1
+  MEME203B 廖俊忠: enrolled 54→53, remaining -4→-3
+  MEME304B 許煜亮: enrolled 34→33, remaining 41→42
+  MEME111 楊政融: enrolled 48→47, remaining 2→3
+  MEME307B 鄭威利: enrolled 42→41, remaining 18→19
