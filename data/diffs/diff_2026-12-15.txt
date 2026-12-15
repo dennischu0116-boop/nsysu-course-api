@@ -1,0 +1,4 @@
+選課人數變動 3 個班次
+  DFLL665 楊郁芬: enrolled 16→15, remaining 34→35
+  DFLL652 曾銘裕: enrolled 14→13, remaining 36→37
+  DFLL504 曾銘裕: enrolled 9→8, remaining 41→42
