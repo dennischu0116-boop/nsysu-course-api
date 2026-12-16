@@ -1,0 +1,21 @@
+選課人數變動 20 個班次
+  PE204 童永年: enrolled 57→56, remaining -2→-1
+  FM302 廖源星: enrolled 68→67, remaining -1→0
+  GEAE2601 張瑜峻,托星豪,方盈智,楊仁凱: enrolled 90→89, remaining 0→1
+  GEPE211D 許秀桃: enrolled 88→87, remaining -38→-37
+  CM511 王致遠,王豫萱,鄭安授: registered 1→2, enrolled 17→16, remaining 43→44
+  PE339 李秉正: enrolled 55→54, remaining -5→-4
+  FM401 王昭文: enrolled 69→68, remaining -4→-3
+  FM203 陳俐聿: enrolled 76→75, remaining -11→-10
+  GESL356 葉博弘: enrolled 44→43, remaining -4→-3
+  GEAE2154 林宜誠: enrolled 51→50, remaining -1→0
+  FM309 劉名育: enrolled 67→66, remaining -2→-1
+  GEEN116E 莊家雄: enrolled 35→34, remaining 0→1
+  CM511 王致遠,王豫萱,鄭安授: registered 1→2, enrolled 17→16, remaining 43→44
+  GESP412 陳福仁: enrolled 49→48, remaining 1→2
+  GEAI1945 李昇翰: registered 2→3, enrolled 39→38, remaining 1→2
+  PE404D 李予綱: enrolled 14→13, remaining 36→37
+  PE207 陳若蘭: enrolled 32→31, remaining 18→19
+  PE110 王俊傑: enrolled 61→60, remaining -11→-10
+  FM303 王昭文: enrolled 67→66, remaining -2→-1
+  GEAE2613 劉叔秋,張水鍇,張詠斌,李育諭: enrolled 94→93, remaining -14→-13
