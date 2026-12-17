@@ -1,0 +1,4 @@
+選課人數變動 3 個班次
+  EE1700B 王朝欽: registered 0→1
+  EE2500B 沈昭元: registered 4→5
+  GEAIE700 紀博善: registered 4→5
