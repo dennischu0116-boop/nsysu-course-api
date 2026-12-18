@@ -1,0 +1,17 @@
+選課人數變動 16 個班次
+  EE2500B 沈昭元: enrolled 79→78, remaining 1→2
+  SOC220 戴昀: enrolled 47→46, remaining 3→4
+  GEPE211C 許秀桃: enrolled 72→71, remaining -22→-21
+  CSS161 許嘉麟: enrolled 10→9, remaining 10→11
+  GEAIE700 紀博善: enrolled 51→50, remaining -1→0
+  EE1700B 王朝欽: enrolled 64→63, remaining 16→17
+  EE1003 陳美如: enrolled 39→38, remaining 11→12
+  GEAE2332 王啟仲: enrolled 83→82, remaining -13→-12
+  EE2600B 曾乙立: enrolled 74→73, remaining -4→-3
+  CSS128 李春雄: enrolled 30→29, remaining 0→1
+  SOC302 萬毓澤: enrolled 51→50, remaining -1→0
+  SOC201 戴昀: enrolled 47→46, remaining 3→4
+  EE2100B 陳昶孝: enrolled 87→86, remaining -12→-11
+  GEAI1126 許家裕: enrolled 19→18, remaining 1→2
+  EE2006B 莊豐任,謝耀慶: enrolled 59→58, remaining -1→0
+  GEAE2207 游淙祺: enrolled 47→46, remaining 3→4
