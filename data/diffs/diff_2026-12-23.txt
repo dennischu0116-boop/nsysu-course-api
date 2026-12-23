@@ -1,0 +1,10 @@
+新增 20 個班次
+消失 20 個班次
+選課人數變動 7 個班次
+  PE339 李秉正: enrolled 54→53, remaining -4→-3
+  GEAE2219 戴遠雄: enrolled 49→48, remaining 1→2
+  PE309 陳若蘭: enrolled 66→65, remaining -6→-5
+  PE331 吳世傑: enrolled 17→16, remaining 33→34
+  GEPE203A 林宗正: enrolled 30→29, remaining -5→-4
+  PE201 李明軒: enrolled 69→68, remaining 16→17
+  PE206 王俊傑: enrolled 60→59, remaining 5→6
