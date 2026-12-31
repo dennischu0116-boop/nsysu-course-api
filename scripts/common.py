@@ -56,21 +56,31 @@ def submit_whole_catalog(s, semester, valid_code, historical=False, typ="1"):
 
 def _follow_all_pages(s, html, delay):
     records, pag = parse_page(html)
-    all_records = list(records)
-    seen_pages = {pag["cur_page"]}
-    next_url = pag["next_url"]
-    while next_url and pag["cur_page"] < pag["total_pages"] and len(seen_pages) <= pag["total_pages"]:
-        time.sleep(delay)
-        r2 = s.get(BASE + next_url, timeout=20)
-        html2 = r2.content.decode("utf-8", errors="replace")
-        records2, pag2 = parse_page(html2)
-        if pag2["cur_page"] in seen_pages:
-            break
-        seen_pages.add(pag2["cur_page"])
-        all_records.extend(records2)
-        next_url = pag2["next_url"]
-        pag = pag2
-    return all_records
+    total_pages = pag["total_pages"]
+    if not records or pag["cur_page"] != 1:
+        raise ValueError("Missing first page of course catalog")
+    for page in range(2, total_pages + 1):
+        if not pag["next_url"]:
+            raise ValueError(f"Missing link to page {page}/{total_pages}")
+        url = BASE + pag["next_url"]
+        for attempt in range(4):
+            time.sleep(delay * (attempt + 1))
+            try:
+                response = s.get(url, timeout=30)
+                response.raise_for_status()
+                rows, info = parse_page(response.content.decode("utf-8", errors="replace"))
+                if not rows or info["cur_page"] != page or info["total_pages"] != total_pages:
+                    raise ValueError(f"Invalid catalog page {page}/{total_pages}")
+                pag = info
+                break
+            except (requests.RequestException, ValueError):
+                if attempt == 3:
+                    raise
+        records.extend(rows)
+    count = re.search(r"(\d+) results found", html)
+    if count and len(records) != int(count.group(1)):
+        raise ValueError(f"Expected {count.group(1)} courses, got {len(records)}")
+    return records
 
 
 def query_whole_catalog(s, semester, max_retries, delay, captcha_tmp, historical=False):

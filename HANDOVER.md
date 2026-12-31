@@ -25,7 +25,7 @@
 
 **這代表的實務含義**：
 - 修 bug（例如網站改版、解析邏輯要調整）時，理論上應該兩邊都改，或至少改完 `nsysu_scraper` 那份之後記得**手動複製**到 `nsysu-course-api/scripts/` 再 commit。這是目前最大的維護風險點，見第 8 節技術債。
-- 想重新產生全部 8 個學期的歷史資料（例如網站資料被更新、想抓一份新的快照），要在 `nsysu_scraper` 資料夾跑 `scraper.py`，再用 `nsysu-course-api/scripts/convert_to_json.py` 把產出的 CSV 轉成 `data/history/*.json`。日常的「每天更新當學期」則完全在 `nsysu-course-api` repo 裡自動發生，不需要碰 `nsysu_scraper`。
+- 每日排程執行 `python scripts/update_history.py`，自動補齊 1081 起缺少的上下學期並更新學期清單。已有的快照會保留。若要用本機歷史 CSV 覆寫快照，執行 `python scripts/convert_to_json.py <csv路徑>`。
 - `nsysu_scraper` 資料夾**沒有備份**（不是 git repo），如果這台電腦壞了，裡面的 297 張手動標記驗證碼樣本、`labels.json`、舊版 kNN 分類器程式碼會全部遺失。這些東西現在都已經不是正式流程在用的（已改用 CapsNet 模型），遺失了也不影響 `nsysu-course-api` 正常運作，但會失去「當初怎麼做的」的紀錄，建議接手者評估是否要把整個 `nsysu_scraper` 資料夾也放進版本控制或至少備份一份。
 
 ---
@@ -33,7 +33,7 @@
 ## 1. 專案概觀
 
 **這個系統在做什麼**
-把國立中山大學課程查詢系統（`selcrs.nsysu.edu.tw`，一個沒有公開 API、要過圖形驗證碼的老舊 ASP 系統）轉成一個公開、免驗證碼的靜態 JSON API。內容包含「目前學期」的即時選課人數（每天自動更新一次）和 111學年下學期～115學年上學期共 8 個學期的歷史課程資料（靜態，不會自動更新）。驗證碼辨識是直接沿用開源專案 `nsysu-opendev/NSYSUCourseAPI` 訓練好的模型，不是自己重新訓練的。
+把國立中山大學課程查詢系統（`selcrs.nsysu.edu.tw`，一個沒有公開 API、要過圖形驗證碼的老舊 ASP 系統）轉成一個公開、免驗證碼的靜態 JSON API。內容包含「目前學期」的即時選課人數（每天自動更新一次）和 1081 至最新學期的上下學期課程快照（每日補缺）。驗證碼辨識是直接沿用開源專案 `nsysu-opendev/NSYSUCourseAPI` 訓練好的模型，不是自己重新訓練的。
 
 **使用者是誰**
 目前是交接人自己（`dennischu0116-boop`）在用，作為另一個「學程分析」工具（`export_unmatched.py`，目前還接在別的 API `cleargrad-course-api` 上）未來要遷移過來的資料來源。不是對外公開宣傳、不確定有沒有其他真實使用者。TODO：如果之後有其他人開始依賴這個 API，請在這裡補上。
@@ -42,7 +42,7 @@
 
 | 功能 | 狀態 | 備註 |
 |---|---|---|
-| 歷史資料（111下~115上，8 個學期） | 已完成 | 靜態，不會自動更新；如需重新整批抓取見第 0 節 |
+| 歷史資料（1081 起的上下學期） | 已完成 | 每日補齊缺少的快照，保留已有資料 |
 | 當學期即時選課人數，每日自動更新 | 已完成，運作中 | GitHub Actions 每天 UTC 01:00 自動跑，已實測連續正常運作 |
 | 學期清單 manifest（`data/semesters.json`） | 已完成 | 避免消費端依賴有速率限制的 GitHub API |
 | 學程/微學程標籤（`tags` 欄位） | 已完成 | 從官網備註欄的 `<font>` 標記結構化拆出來的，不是自行分類 |
@@ -89,9 +89,9 @@ scripts/common.py: query_whole_catalog()
 scripts/parser.py: parse_page()
         │  4. 解析 HTML table，含把備註欄的 <font> 標籤拆成 tags[]
         ▼
-scripts/update_current.py                    scripts/convert_to_json.py
-   （GitHub Actions 每日觸發）                  （手動執行，重建歷史資料用）
-        │  5a. 跟前一天的 data/current.json 比對    │  5b. 從 CSV 轉出
+scripts/update_current.py                    scripts/update_history.py
+   （GitHub Actions 每日觸發）                  （GitHub Actions 每日觸發）
+        │  5a. 跟前一天的 data/current.json 比對    │  5b. 從校方歷年課程補檔
         │      沒變化就不寫檔、不 commit             │
         ▼                                          ▼
 data/current.json + data/meta.json           data/history/{semester}.json
@@ -173,7 +173,7 @@ nsysu-course-api/
 │   ├── meta.json                  # 目前學期代碼、最後更新時間、課程數
 │   ├── semesters.json             # data/history/ 底下有哪些學期可查（manifest）
 │   ├── diffs/diff_YYYY-MM-DD.txt  # 每次資料有變化時的異動摘要，只有變化的那天才有
-│   └── history/{semester}.json    # 8 個學期的靜態歷史課程資料
+│   └── history/{semester}.json    # 1081 起各學期的課程快照
 ├── scripts/
 │   ├── common.py                  # session 建立、送出查詢、跟隨分頁 —— 核心爬蟲邏輯
 │   ├── parser.py                  # 把 HTML table 解析成結構化資料，含 tags 拆分
@@ -181,6 +181,7 @@ nsysu-course-api/
 │   ├── capsnet_solver.py          # 用模型辨識驗證碼圖片
 │   ├── model/EfficientCapsNetDeploy.pth  # 預訓練模型權重（約 645KB）
 │   ├── update_current.py          # 每日更新腳本（GitHub Actions 呼叫這支）
+│   ├── update_history.py          # 每日補齊 1081 起缺少的學期並更新學期清單
 │   └── convert_to_json.py         # 手動執行：把歷史 CSV 轉成 data/history/*.json
 ├── index.html                      # GitHub Pages 極簡首頁
 ├── requirements.txt
@@ -270,7 +271,7 @@ nsysu-course-api/
 | `data/current.json` 好幾天沒更新 | (1) GitHub Actions 排程失敗 (2) 網站改版導致解析失敗 (3) 驗證碼連續 8 次都沒猜對（機率很低但可能） | 1. 看 repo 的 Actions 頁籤有沒有失敗的執行紀錄 2. 手動跑 `gh workflow run update.yml` 看即時 log 3. 本機跑 `python scripts/update_current.py` 直接看錯誤訊息 |
 | 資料筆數忽然變成 0 或極少 | 網站可能改了 HTML 結構，`parser.py` 解析不到預期的欄位 | 手動存一份當下的 HTML response，比對 `parser.py` 裡對 `tds[N]` 的欄位假設是否還成立 |
 | 驗證碼辨識準確率明顯下降 | 校方換了驗證碼樣式/字型 | 用 `nsysu_scraper/eval_capsnet.py` 對照新樣本測準確率；如果真的下降，需要重新蒐集樣本訓練，或去看上游 `nsysu-opendev/NSYSUCourseAPI` 有沒有更新模型 |
-| `data/semesters.json` 沒有包含最新學期 | `convert_to_json.py` 沒有針對新學期重新跑過（這個 manifest 只在手動重建歷史資料時更新，不是每日自動更新的範圍） | 用 `nsysu_scraper/scraper.py` 抓新學期資料後，跑 `convert_to_json.py` 重新產生 |
+| `data/semesters.json` 沒有包含最新學期 | 校方尚未提供歷年資料或補檔失敗 | 檢查 Actions 的補檔步驟，重新執行 `python scripts/update_history.py` |
 
 **定期維護工作**
 
@@ -278,7 +279,7 @@ nsysu-course-api/
 |---|---|---|
 | 檢查 GitHub Actions 有沒有靜默失敗 | 建議每月至少看一次 | 看 Actions 頁籤，或訂閱 GitHub 失敗通知 email |
 | 新學期開始時，確認 `data/current.json` 有正確切換學期 | 每學期開始前後 | 看 `data/meta.json` 的 `semester` 欄位 |
-| 新學期資料穩定後，考慮跑一次歷史資料重建，把該學期存進 `data/history/` | 每學期結束後 | 見第 0 節「怎麼重新產生歷史資料」 |
+| 檢查新學期是否已有快照 | 每學期開始後 | 比對 `data/meta.json` 與 `data/semesters.json` |
 | 追蹤上游 `nsysu-opendev/NSYSUCourseAPI` 有沒有模型更新 | 沒有固定頻率，準確率明顯下降時再看 | 手動比對，非自動化 |
 
 ---
@@ -375,7 +376,7 @@ nsysu-course-api/
 | 驗證碼辨識改用 `nsysu-opendev/NSYSUCourseAPI` 的預訓練 EfficientCapsNet 模型，捨棄自行訓練的 kNN 分類器 | 自製 kNN 分類器（用 297 張手動標記樣本、shift-tolerant 最近鄰比對）整串準確率只有 55.6%；對方預訓練模型實測 97.3%，且是同一個驗證碼系統，直接適用 | 通用 OCR（Tesseract，實測只有 8%，這個驗證碼字體對它太難）；自己收集更多樣本重新訓練 kNN（邊際效益很小，98 張→297 張只從 50% 提升到 55.6%） | 如果上游專案的模型不再更新維護、或校方換了完全不同的驗證碼樣式，需要重新評估 |
 | 歷史學期用 `HIS=2`（歷年模式）查詢，當學期用 `HIS=''`（當學期模式）查詢，兩套邏輯並存 | `HIS=2` 可以查任何學期（下拉選單一路列到 82 學年度上學期）但沒有即時選課人數；`HIS=''` 有即時人數但只能查目前開放的學期。兩者互補，各取所長 | 統一都用其中一種模式（會犧牲歷史資料的可得性，或犧牲當學期的即時人數） | 不太需要重新評估，除非校方把其中一種模式整個下架 |
 | 每日更新腳本會跟前一天資料比對，沒有實質變化就不寫檔、不 commit | 避免每天產生大量空白 commit 讓 git history 難以閱讀，也讓 `data/diffs/` 底下的異動記錄真的有意義（只在有變化的日子才存在） | 每天都無條件覆蓋+commit（做法更簡單，但 git history 會很難用，且沒辦法一眼看出「哪幾天有真的異動」） | 如果之後想要「即使沒變化也要有每日快照」的需求（例如做時間序列分析），需要改成無條件寫入，可能要另外設計儲存方式（例如每天一個檔案而非覆蓋同一個檔案） |
-| 不用資料庫，純用 JSON 檔案 + Git 版控當「儲存系統」 | 資料量小（8 個學期＋當學期，每學期約 2600~2800 筆，總計 JSON 檔案大小約 10MB 出頭）、更新頻率低（一天一次），GitHub Pages 免費靜態託管完全夠用，也不用管資料庫維運 | 用真正的資料庫（Postgres/SQLite）+ 自己架 API server | 如果資料量或查詢複雜度大幅增加（例如要做全文搜尋、複雜篩選），或需要比「整批下載 JSON」更精細的查詢介面時，才需要重新評估 |
+| 不用資料庫，純用 JSON 檔案 + Git 版控當「儲存系統」 | 資料量小（每學期約數千筆）、更新頻率低（一天一次），GitHub Pages 免費靜態託管完全夠用，也不用管資料庫維運 | 用真正的資料庫（Postgres/SQLite）+ 自己架 API server | 如果資料量或查詢複雜度大幅增加（例如要做全文搜尋、複雜篩選），或需要比「整批下載 JSON」更精細的查詢介面時，才需要重新評估 |
 | `tags` 欄位是從官網備註欄的 `<font>` HTML 標籤結構化拆出來的，不是自己判斷分類 | 官網課程查詢頁面本身就用 `<font color="red">` 把每個學程/微學程名稱各自包起來顯示（其他備註文字如「限本系學生修習」「※英語授課」則是純文字），這是既有的、可靠的結構化資訊來源，比自己寫規則判斷「這句話是不是學程名稱」準確且省事得多 | 用關鍵字比對或規則判斷 remarks 文字裡哪些片段是學程名稱 | 如果校方改版拿掉這個 `<font>` 標記方式，`tags` 就會全部變空，需要改用其他判斷方式（屆時要重新評估） |
 
 ---

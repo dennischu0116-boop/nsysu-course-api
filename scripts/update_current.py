@@ -34,7 +34,7 @@ def record_to_json(r, semester):
         "nameZh": r["name_zh"],
         "nameEn": r["name_en"],
         "credit": r["credit"],
-        "compulsory": r["req_elective"] == "必",
+        "compulsory": r["req_elective"] in ("必", "必修"),
         "capacity": int(r["capacity"]) if str(r["capacity"]).isdigit() else None,
         "registered": int(r["registered"]) if str(r["registered"]).isdigit() else None,
         "enrolled": int(r["enrolled"]) if str(r["enrolled"]).lstrip("-").isdigit() else None,

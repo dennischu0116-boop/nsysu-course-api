@@ -1,7 +1,7 @@
 # NSYSU Course API
 
 非官方的國立中山大學課程查詢 API，把 `selcrs.nsysu.edu.tw` 的課程查詢系統轉成
-靜態 JSON，含當前學期即時選課人數，以及 111學年下學期～115學年上學期的歷史課程資料。
+靜態 JSON，含當前學期即時選課人數，以及 自 108 學年度上學期（1081）至最新學期的上下學期課程快照。
 
 驗證碼辨識沿用 [nsysu-opendev/NSYSUCourseAPI](https://github.com/nsysu-opendev/NSYSUCourseAPI)
 （MIT License）訓練好的 EfficientCapsNet 模型，整串準確率實測 97.3%。
@@ -13,8 +13,12 @@
 | `data/current.json` | 目前學期全部課程，含即時限修/點選/選上/餘額 | 每天一次（GitHub Actions），資料沒變化就不動檔案 |
 | `data/meta.json` | 目前學期代碼、最後更新時間、課程數 | 跟著 `current.json` 一起更新 |
 | `data/diffs/diff_YYYY-MM-DD.txt` | 當天跟前一天比較的異動摘要（新增/消失班次、選課人數變動） | 有變化的那天才會產生 |
-| `data/history/{semester}.json` | 各學期完整課程清單（無即時人數，只有最終「修課人數」） | 靜態，不會自動更新 |
-| `data/semesters.json` | `data/history/` 底下有哪些學期代碼可查，由新到舊排序 | 每次跑 `convert_to_json.py` 重新產生歷史資料時一起更新 |
+| `data/history/{semester}.json` | 各學期課程快照（含擷取當時的修課人數） | 每日補齊缺少的學期，保留已有快照 |
+| `data/semesters.json` | `data/history/` 底下有哪些學期代碼可查，由新到舊排序 | 每日補檔或匯入 CSV 時更新 |
+
+如需手動補檔，安裝 `requirements.txt` 的相依套件後執行 `python scripts/update_history.py`。
+程式從校方查詢頁判斷最新學期，逐一補齊自 1081 起缺少的上下學期，不含暑期。
+查詢當學期即時人數請使用 `data/current.json`。
 
 **想知道有哪些學期可查，請讀 `data/semesters.json`，不要用 GitHub API 去列
 `data/history/` 資料夾**——未登入的 GitHub API 有每小時 60 次的速率限制，
